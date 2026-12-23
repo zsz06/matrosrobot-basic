@@ -12,6 +12,16 @@ This repository hosts the showcase landing page for the MatrosRobot platform: an
 - **MatrosRobot Pro**
   - Research-oriented mobile-manipulation and embodied-AI cases: gravity compensation, impedance control, visual TF-IK grasping, MuJoCo position-output RL, PPO, ACT imitation learning, VLA, RUA benchmark, AI drawing, teleoperation, point-LIO mapping, omnidirectional kinematics and Nav2 controller comparison.
 
+## Documentation & Manuals
+
+The Basic edition manuals are stored under `docs/`:
+
+- `docs/0.说明介绍/` — Product introduction (`MatrosRobot产品说明介绍.docx` / `.pdf`).
+- `docs/1.开发文档/` — Development manuals:
+  - `智能机器人开发0（开发环境搭建）.pdf` — Environment setup: Jetson Orin Nano / Ubuntu, SDK Manager, CUDA, cuDNN, TensorRT and the ROS 2 Jazzy workspace.
+  - `智能机器人开发1（移动平台）.pdf` — MatrosCar differential-drive platform: chassis structure and sensor selection, URDF export, embedded control board, STM32 low-level motion control, ROS 2 perception, SLAM mapping and Nav2 navigation.
+  - `智能机器人开发2（机械臂与组合系统）.pdf` — MatrosArm and combined mobile-manipulation system: arm structure and motor selection, joint initialization, inverse-kinematics solving, camera calibration, color detection, visual grasping and track-and-grasp mobile manipulation.
+
 ## Run the page locally
 
 The page is a single self-contained `index.html` with all images and videos under `assets/`. No build step or external dependency is required.
