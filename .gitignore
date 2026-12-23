@@ -1,2 +1,9 @@
 # 离线打包压缩包不上传 GitHub
 *.zip
+
+# ROS 2 colcon 生成产物（不入库）
+/6.matroscar_basic_ws_ros2/**/build/
+/6.matroscar_basic_ws_ros2/**/install/
+/6.matroscar_basic_ws_ros2/**/log/
+__pycache__/
+*.pyc

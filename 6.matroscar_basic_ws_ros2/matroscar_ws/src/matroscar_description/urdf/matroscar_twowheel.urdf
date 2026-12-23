@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="matroscar_twowheel">
+  <link
+    name="base_footprint">
+    <inertial>
+      <origin
+        xyz="-5.1601247146732E-18 -1.38777878078145E-17 0.0221000000000001"
+        rpy="0 0 0" />
+      <mass
+        value="0.279506012698887" />
+      <inertia
+        ixx="0.00211818718813571"
+        ixy="-4.94240201188492E-19"
+        ixz="4.13914869717452E-21"
+        iyy="0.00287893829813903"
+        iyz="-7.44941471132482E-23"
+        izz="0.00499670622725569" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/footprint_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/footprint_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.00213639914986428 -0.00191564772106062 0.0343625837295898"
+        rpy="0 0 0" />
+      <mass
+        value="1.64003873758526" />
+      <inertia
+        ixx="0.00546876098147663"
+        ixy="4.82529779658733E-05"
+        ixz="2.10534742819607E-07"
+        iyy="0.00723320887862814"
+        iyz="8.32065522843122E-07"
+        izz="0.0119529345712898" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.647058823529412 0.619607843137255 0.588235294117647 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="footprint_base"
+    type="fixed">
+    <origin
+      xyz="0 0 0.0206"
+      rpy="0 0 0" />
+    <parent
+      link="base_footprint" />
+    <child
+      link="base_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="laser_link">
+    <inertial>
+      <origin
+        xyz="0.010532 5.0993E-05 -0.016533"
+        rpy="0 0 0" />
+      <mass
+        value="0.16644" />
+      <inertia
+        ixx="0.00012544"
+        ixy="1.6785E-07"
+        ixz="3.1118E-06"
+        iyy="0.00021964"
+        iyz="-7.7327E-08"
+        izz="0.00032045" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/laser_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/laser_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="base_laser"
+    type="fixed">
+    <origin
+      xyz="0.098692 0 0.10765"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="laser_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+</robot>

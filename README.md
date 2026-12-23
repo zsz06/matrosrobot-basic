@@ -6,9 +6,10 @@ An affordable, modular mobile-manipulation platform for teaching, prototyping an
 
 ```
 matrosrobot/
-├── 0.说明介绍/      # Product introduction
-├── 1.开发文档/      # Development manuals
-├── website/        # Showcase webpage bundle (index.html + assets/ + cards/)
+├── 0.说明介绍/                  # Product introduction
+├── 1.开发文档/                  # Development manuals
+├── 6.matroscar_basic_ws_ros2/   # ROS 2 workspace (matroscar_ws, diff-drive stable 26.6.10)
+├── website/                     # Showcase webpage bundle (index.html + assets/ + cards/)
 └── README.md
 ```
 
@@ -32,6 +33,16 @@ python -m http.server 8000
   - `智能机器人开发0（开发环境搭建）.pdf` — Environment setup: Jetson Orin Nano / Ubuntu, SDK Manager, CUDA, cuDNN, TensorRT and the ROS 2 Jazzy workspace.
   - `智能机器人开发1（移动平台）.pdf` — MatrosCar differential-drive platform: chassis structure and sensor selection, URDF export, embedded control board, STM32 low-level motion control, ROS 2 perception, SLAM mapping and Nav2 navigation.
   - `智能机器人开发2（机械臂与组合系统）.pdf` — MatrosArm and combined mobile-manipulation system: arm structure and motor selection, joint initialization, inverse-kinematics solving, camera calibration, color detection, visual grasping and track-and-grasp mobile manipulation.
+
+## ROS 2 workspace
+
+`6.matroscar_basic_ws_ros2/matroscar_ws/` is the upper-layer ROS 2 workspace for the Basic differential-drive platform (stable build 26.6.10). It contains 15 packages under `src/` together with root launch files:
+
+- Base chassis: `matroscar_base_py`, `matroscar_description`, `matroscar_navigation2`, `odometry_py`, `imu_filter_py`, `keyboard_control_py`
+- Perception & vision: `ldlidar`, `slam_mapping`, `camera_py`, `camera_application_py`, `vision_navigation_py`
+- Inspection & arm: `matroscar_inspection_py`, `matrosarm_base_py`, `matrosarm_caculate_py`, `matrosarm_application_py`
+
+Only source (`src/`), launch, config, maps and meshes are committed; colcon `build/`, `install/`, `log/` and Python cache are generated locally and ignored by `.gitignore`. Rebuild with `colcon build` inside `matroscar_ws`.
 
 ## What is included
 

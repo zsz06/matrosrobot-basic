@@ -1,0 +1,605 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="matroscar_mecanum_arm">
+  <link
+    name="base_footprint">
+    <inertial>
+      <origin
+        xyz="2.14389447052155E-05 2.40220411710512E-05 0.0400000194730773"
+        rpy="0 0 0" />
+      <mass
+        value="0.43838952318185" />
+      <inertia
+        ixx="0.000180027855530634"
+        ixy="-9.90117723736416E-12"
+        ixz="7.7479143103443E-11"
+        iyy="0.000300753970082707"
+        iyz="1.49763535312899E-11"
+        izz="0.000180027834445696" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/footprint_link_mec.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/footprint_link_mec.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.000961351745631847 -0.000200409128688898 0.0373200571560503"
+        rpy="0 0 0" />
+      <mass
+        value="1.21785150357849" />
+      <inertia
+        ixx="0.00333021173063386"
+        ixy="4.51722207505075E-06"
+        ixz="-2.08144803906536E-09"
+        iyy="0.00509291987286799"
+        iyz="1.51417788857065E-13"
+        izz="0.00803411617203758" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/base_link_mec.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/base_link_mec.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="footprint_base"
+    type="fixed">
+    <origin
+      xyz="0 0 0.02"
+      rpy="0 0 0" />
+    <parent
+      link="base_footprint" />
+    <child
+      link="base_link" />
+  </joint>
+  <link
+    name="laser_link">
+    <inertial>
+      <origin
+        xyz="0.0105317722735218 5.09927903971259E-05 -0.0275833048498593"
+        rpy="0 0 0" />
+      <mass
+        value="0.166436326545038" />
+      <inertia
+        ixx="0.000125437042200745"
+        ixy="1.67848784594332E-07"
+        ixz="3.11180216557439E-06"
+        iyy="0.000219643425206275"
+        iyz="-7.73271188086271E-08"
+        izz="0.000320454920749879" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/laser_link_mec.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/laser_link_mec.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="base_laser"
+    type="fixed">
+    <origin
+      xyz="0.099696 2.7196E-05 0.1287"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="laser_link" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="arm_link">
+    <inertial>
+      <origin
+        xyz="-1.97820206415678E-06 -0.00101499816891065 0.0208679589734788"
+        rpy="0 0 0" />
+      <mass
+        value="0.253024917336714" />
+      <inertia
+        ixx="0.000369439117381652"
+        ixy="6.86860295885071E-20"
+        ixz="5.26746494408198E-20"
+        iyy="0.00024839361449152"
+        iyz="-1.54362460201714E-08"
+        izz="0.00061073265362112" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/arm_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/arm_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="base_arm"
+    type="fixed">
+    <origin
+      xyz="2.1441E-05 2.7196E-05 0.086"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="arm_link" />
+  </joint>
+  <link
+    name="link1">
+    <inertial>
+      <origin
+        xyz="-0.00471810430821742 5.44950236023509E-05 0.00705179415892858"
+        rpy="0 0 0" />
+      <mass
+        value="0.176196887325442" />
+      <inertia
+        ixx="7.74537025619476E-05"
+        ixy="1.98013743775459E-07"
+        ixz="5.89793466151044E-06"
+        iyy="9.1242028958535E-05"
+        iyz="-9.13464440267819E-08"
+        izz="9.20097345143866E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/link1.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/link1.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint1"
+    type="revolute">
+    <origin
+      xyz="0 0 0.04"
+      rpy="0 0 0" />
+    <parent
+      link="arm_link" />
+    <child
+      link="link1" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-2.356"
+      upper="2.356"
+      effort="10"
+      velocity="1" />
+  </joint>
+  <link
+    name="link2">
+    <inertial>
+      <origin
+        xyz="-0.0020586 0.089756 -0.0285"
+        rpy="0 0 0" />
+      <mass
+        value="0.10102" />
+      <inertia
+        ixx="0.00032517"
+        ixy="4.1395E-06"
+        ixz="-1.1395E-13"
+        iyy="4.2712E-05"
+        iyz="3.9489E-14"
+        izz="0.00032568" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/link2.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/link2.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint2"
+    type="revolute">
+    <origin
+      xyz="0.0017175 -0.02853 0.026994"
+      rpy="1.5708 0 -0.015471" />
+    <parent
+      link="link1" />
+    <child
+      link="link2" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-0.2358"
+      upper="1.5708"
+      effort="10"
+      velocity="1" />
+  </joint>
+  <link
+    name="link3">
+    <inertial>
+      <origin
+        xyz="0.00020048 0.090082 -0.028498"
+        rpy="0 0 0" />
+      <mass
+        value="0.17338" />
+      <inertia
+        ixx="0.00050994"
+        ixy="-6.1506E-08"
+        ixz="7.9558E-09"
+        iyy="4.647E-05"
+        iyz="-2.9173E-08"
+        izz="0.00051607" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/link3.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/link3.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint3"
+    type="revolute">
+    <origin
+      xyz="-0.0020586 0.17976 0"
+      rpy="0 0 0" />
+    <parent
+      link="link2" />
+    <child
+      link="link3" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.815"
+      upper="1.815"
+      effort="10"
+      velocity="1" />
+  </joint>
+  <link
+    name="link4">
+    <inertial>
+      <origin
+        xyz="2.40362602715732E-05 0.0407977620185289 -0.0234538643007904"
+        rpy="0 0 0" />
+      <mass
+        value="0.0995092192426665" />
+      <inertia
+        ixx="4.91527509864869E-05"
+        ixy="-1.59717865789176E-08"
+        ixz="-2.5325393519074E-08"
+        iyy="4.23117001515208E-05"
+        iyz="-2.38157470320172E-06"
+        izz="3.11967450802268E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/link4.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/link4.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint4"
+    type="revolute">
+    <origin
+      xyz="0 0.1802 0.0005"
+      rpy="0 0 0" />
+    <parent
+      link="link3" />
+    <child
+      link="link4" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.5708"
+      upper="1.5708"
+      effort="10"
+      velocity="1" />
+  </joint>
+  <link
+    name="camera_link">
+    <inertial>
+      <origin
+        xyz="-0.0159497374346527 -0.00119124614900117 -0.00207771387606101"
+        rpy="0 0 0" />
+      <mass
+        value="0.0384278552000917" />
+      <inertia
+        ixx="1.08074227071493E-05"
+        ixy="5.20355710848507E-09"
+        ixz="8.99404190554493E-09"
+        iyy="5.49476578087621E-06"
+        iyz="-5.87105255159673E-08"
+        izz="8.42303477579654E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/camera_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/camera_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="link4_camera"
+    type="fixed">
+    <origin
+      xyz="-0.042 0.058959 -0.028604"
+      rpy="-1.5708 0 1.5708" />
+    <parent
+      link="link4" />
+    <child
+      link="camera_link" />
+  </joint>
+  <link
+    name="link5">
+    <inertial>
+      <origin
+        xyz="0.0523134760294673 -0.0117684881456833 0.0223116973451656"
+        rpy="0 0 0" />
+      <mass
+        value="0.0113989764996768" />
+      <inertia
+        ixx="2.03665059017825E-06"
+        ixy="5.03098938358158E-07"
+        ixz="-3.83114901683046E-07"
+        iyy="3.50932175079289E-06"
+        iyz="2.36522274123517E-07"
+        izz="2.5253213211774E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/link5.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.776470588235294 0.756862745098039 0.737254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/link5.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint5"
+    type="prismatic">
+    <origin
+      xyz="0.014125 0.073 -0.058881"
+      rpy="-0.64774 -1.5708 -0.92437" />
+    <parent
+      link="link4" />
+    <child
+      link="link5" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-0.01"
+      upper="0.01"
+      effort="5"
+      velocity="0.05" />
+  </joint>
+  <link
+    name="link6">
+    <inertial>
+      <origin
+        xyz="0.0523134760293858 -0.0117684881456053 0.0223116973451651"
+        rpy="0 0 0" />
+      <mass
+        value="0.0113989764996767" />
+      <inertia
+        ixx="2.0366505901782E-06"
+        ixy="5.03098938358157E-07"
+        ixz="-3.83114901683038E-07"
+        iyy="3.50932175079283E-06"
+        iyz="2.36522274123513E-07"
+        izz="2.52532132117739E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/link6.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.776470588235294 0.756862745098039 0.737254901960784 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://matroscar_description/meshes/link6.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="joint6"
+    type="prismatic">
+    <origin
+      xyz="-0.014125 0.073 0.0046073"
+      rpy="0.424 1.5708 1.9927" />
+    <parent
+      link="link4" />
+    <child
+      link="link6" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-0.01"
+      upper="0.01"
+      effort="5"
+      velocity="0.05" />
+    <mimic
+      joint="joint5"
+      multiplier="1"
+      offset="0" />
+  </joint>
+</robot>
