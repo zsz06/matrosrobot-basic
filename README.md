@@ -1,11 +1,11 @@
-# MatrosRobot Base
+# MatrosRobot Basic
 
-An affordable, modular mobile-manipulation platform for teaching, prototyping and robotics research, built around the full “perception — decision — execution” pipeline. This repository is the **Base** edition; the Pro Research edition will be maintained in a separate repository.
+An affordable, modular mobile-manipulation platform for teaching, prototyping and robotics research, built around the full “perception — decision — execution” pipeline. This repository is the **Basic** edition; the Pro Research edition will be maintained in a separate repository.
 
 ## Repository layout
 
 ```
-matrosrobot-base/
+matrosrobot-basic/
 ├── 0.product-introduction/          # Product introduction
 ├── 1.development-manuals/          # Development manuals
 ├── 2.matroscar_basic_ws_ros2/     # ROS 2 workspace (matroscar_ws, diff-drive stable 26.6.10)
@@ -17,7 +17,7 @@ matrosrobot-base/
 
 The landing page is packaged as a single bundle in the `website/` directory, placed at the same level as the manual folders.
 
-- Online (GitHub Pages): https://zsz06.github.io/matrosrobot-base/website/
+- Online (GitHub Pages): https://zsz06.github.io/matrosrobot-basic/website/
 - Local preview: open `website/index.html` directly in a browser, or serve it locally:
 
 ```bash
