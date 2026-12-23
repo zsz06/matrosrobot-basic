@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MatrosRobot — Modular Mobile-Manipulation Research & Teaching Platform</title>
+  <meta name="description" content="MatrosRobot is a modular mobile-manipulation platform for education, prototyping and robotics research, available in a Basic edition with differential-drive and mecanum-wheel chassis variants." />
+  <meta property="og:title" content="MatrosRobot — Modular Mobile-Manipulation Platform" />
+  <meta property="og:description" content="Basic edition: differential-drive and mecanum-wheel chassis, 2D LiDAR, standard camera, Jetson Orin Nano or Raspberry Pi 5, swappable 4-DOF arm or camera payload." />
+  <style>
+    :root {
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #e8eaee;
+      --bg-soft: #f3f5f7;
+      --accent: #2f6f9f;
+      --accent-soft: #e8f1f7;
+      --card: #ffffff;
+      --radius: 18px;
+      --shadow: 0 8px 28px rgba(15, 23, 42, 0.07);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      color: var(--text);
+      background: #ffffff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== Hero ===== */
+    header.hero { position: relative; padding: 72px 0 40px; text-align: center; }
+    .topnav { position: absolute; top: 22px; right: 24px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-end; }
+    .topnav a { font-size: 12.5px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap; }
+    .topnav a:hover { color: var(--accent); }
+    .eyebrow {
+      display: inline-block; letter-spacing: 0.18em; text-transform: uppercase;
+      font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 18px;
+    }
+    header.hero h1 {
+      font-size: clamp(34px, 5vw, 48px); font-weight: 700; letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    header.hero p.sub {
+      max-width: 720px; margin: 0 auto; color: var(--muted); font-size: 18px;
+    }
+    header.hero p.author {
+      max-width: 720px; margin: 14px auto 0; color: var(--muted); font-size: 14px; font-weight: 500;
+    }
+    header.hero p.author b { color: #33414a; font-weight: 600; }
+    .hero-banner { margin-top: 30px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .hero-banner img { width: 100%; height: auto; display: block; }
+
+    /* ===== Section ===== */
+    section { padding: 36px 0 24px; }
+    .section-head { margin-bottom: 28px; }
+    .pill {
+      display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent); background: var(--accent-soft);
+      border: 1px solid #cfe2ee; border-radius: 999px; padding: 5px 14px; margin-bottom: 14px;
+    }
+    .section-head h2 { font-size: 28px; font-weight: 700; letter-spacing: -0.01em; }
+    .section-head p { color: var(--muted); margin-top: 8px; max-width: 720px; }
+
+    /* ===== Cards ===== */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12); }
+    .card .photo { background: var(--bg-soft); aspect-ratio: 4 / 3; overflow: hidden; }
+    .card .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card .photos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg-soft); aspect-ratio: 4 / 3; padding: 10px; }
+    .card .photos img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .card .photos-stack { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; aspect-ratio: 4 / 2.1; }
+    .card .photos-stack img { object-fit: contain; }
+    .card .body { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+    .title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .card .title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .card h4 { font-size: 20px; font-weight: 700; }
+    .tag {
+      font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft);
+      border-radius: 999px; padding: 3px 10px;
+    }
+    .card .tagline { color: var(--muted); font-size: 15px; }
+    .specs { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .specs li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; font-size: 14.5px; }
+    .specs .k { color: var(--muted); font-weight: 600; }
+    .specs .v { color: var(--text); }
+    .card .note {
+      margin-top: auto; padding-top: 14px; border-top: 1px dashed var(--line);
+      font-size: 13px; color: var(--muted);
+    }
+
+    /* ===== Spec strip ===== */
+    .strip {
+      margin-top: 32px; display: flex; flex-wrap: wrap; gap: 10px;
+    }
+    .chip {
+      font-size: 13px; color: var(--text); background: var(--bg-soft);
+      border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px;
+    }
+    .chip b { font-weight: 600; }
+
+    /* ===== Learning document cards ===== */
+    .doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+    .doccard {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .carousel { position: relative; background: var(--bg-soft); aspect-ratio: 3 / 4; overflow: hidden; }
+    .carousel .slide {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0; transform: translateX(26px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .carousel .slide.active { opacity: 1; transform: translateX(0); z-index: 2; }
+    .carousel .dots { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; gap: 6px; justify-content: center; z-index: 3; }
+    .carousel .dot { width: 6px; height: 6px; border-radius: 999px; background: rgba(31, 41, 55, 0.35); }
+    .carousel .dot.active { width: 16px; background: var(--text); }
+    .doccard .fbody { flex: 1; }
+
+    /* ===== Function cards ===== */
+    .group { margin-top: 34px; }
+    .group-title { font-size: 19px; font-weight: 700; margin: 0 0 8px; }
+    .group-intro { color: var(--muted); font-size: 15px; max-width: 720px; margin-bottom: 20px; }
+    .group-sub { font-size: 16px; font-weight: 700; margin: 24px 0 12px; }
+    .func-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+    .fcard {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .media { background: var(--bg-soft); aspect-ratio: 16 / 9; overflow: hidden; }
+    .media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .media.pending {
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      color: var(--muted); font-size: 13px; border-bottom: 1px dashed var(--line); padding: 0 16px;
+    }
+    .fbody { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; }
+    .fbody h4 { font-size: 16px; font-weight: 700; }
+    .fbody p { color: var(--muted); font-size: 14px; }
+
+    /* ===== Overview block (full-width centered clip) ===== */
+    .overview {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+      box-shadow: var(--shadow); overflow: hidden; margin-bottom: 28px;
+    }
+    .overview .media { aspect-ratio: 16 / 9; background: var(--bg-soft); }
+    .overview .media video { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .overview .fbody { padding: 20px 24px 22px; }
+    .fcard .media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    footer {
+      margin-top: 56px; padding: 28px 0 36px; border-top: 1px solid var(--line);
+      color: var(--muted); font-size: 13px; text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      header.hero { padding: 48px 0 28px; }
+      .topnav { position: static; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+      .grid { grid-template-columns: 1fr; }
+      .specs li { grid-template-columns: 84px 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <nav class="topnav">
+      <a href="#basic">Basic</a>
+      <a href="#docs">Manuals</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#pro-arm">Pro Arm</a>
+      <a href="#pro-arm-research">Arm Projects</a>
+      <a href="#pro-car">Pro Car</a>
+      <a href="#pro-car-research">Car Projects</a>
+    </nav>
+    <div class="wrap">
+      <span class="eyebrow">MATLAB · ROS 2 · ROBOT</span>
+      <h1>MatrosRobot</h1>
+      <p class="sub">An affordable, modular mobile-manipulation platform for teaching, prototyping and robotics research, built around the full “perception — decision — execution” pipeline.</p>
+      <p class="author">Author · <b>Sizhuo Zhang</b></p>
+      <div class="hero-banner">
+        <img src="assets/img/hero_banner.jpg"
+             alt="MatrosRobot mobile-manipulation platform lineup hero banner" />
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- ===== Basic Edition ===== -->
+    <section id="basic">
+      <div class="section-head">
+        <span class="pill">Basic Edition</span>
+        <h2>MatrosRobot Basic</h2>
+        <p>The entry-level configuration for classroom labs, first-time prototyping and beginner research. It ships in two chassis variants, each with a swappable top payload.</p>
+      </div>
+
+      <div class="group">
+        <h3 class="group-title">Platform Cards</h3>
+        <p class="group-intro">Two chassis variants with their sensing, compute and payload configuration, plus the shared Basic specs.</p>
+        <div class="grid">
+
+        <!-- Card 1: Mecanum -->
+        <article class="card">
+          <div class="photo">
+            <img src="assets/img/basic_mecanum.jpg"
+                 alt="MatrosRobot Basic mecanum-wheel chassis with 4-DOF arm on a white background" />
+          </div>
+          <div class="body">
+            <div class="title-row">
+              <h4>MatrosCar · Mecanum-Wheel</h4>
+              <span class="tag">Omnidirectional</span>
+            </div>
+            <p class="tagline">Four-wheel mecanum drive that moves sideways and rotates in tight indoor spaces.</p>
+            <ul class="specs">
+              <li><span class="k">Drive</span><span class="v">Four-wheel mecanum omnidirectional chassis</span></li>
+              <li><span class="k">Sensing</span><span class="v">2D LiDAR + standard USB camera</span></li>
+              <li><span class="k">Compute</span><span class="v">NVIDIA Jetson Orin Nano or Raspberry Pi 5</span></li>
+              <li><span class="k">Payload</span><span class="v">Swappable 4-DOF robotic arm or camera module</span></li>
+            </ul>
+            <div class="note">Low-level control: STM32F407VET6 with cascaded PID motor control.</div>
+          </div>
+        </article>
+
+        <!-- Card 2: Differential -->
+        <article class="card">
+          <div class="photo">
+            <img src="assets/img/basic_diff.jpg"
+                 alt="MatrosRobot Basic differential-drive chassis with 4-DOF arm on a white background" />
+          </div>
+          <div class="body">
+            <div class="title-row">
+              <h4>MatrosCar · Differential-Drive</h4>
+              <span class="tag">Simple &amp; Reliable</span>
+            </div>
+            <p class="tagline">Two-wheel differential drive with a support caster for general indoor navigation.</p>
+            <ul class="specs">
+              <li><span class="k">Drive</span><span class="v">Two-wheel differential drive + support caster</span></li>
+              <li><span class="k">Sensing</span><span class="v">2D LiDAR + standard USB camera</span></li>
+              <li><span class="k">Compute</span><span class="v">NVIDIA Jetson Orin Nano or Raspberry Pi 5</span></li>
+              <li><span class="k">Payload</span><span class="v">Swappable 4-DOF robotic arm or camera module</span></li>
+            </ul>
+            <div class="note">Low-level control: STM32F407VET6 with cascaded PID motor control.</div>
+          </div>
+        </article>
+
+      </div>
+
+        <!-- Shared Basic specs -->
+        <div class="strip">
+          <span class="chip"><b>≤ 350 mm</b> cube footprint</span>
+          <span class="chip"><b>≤ 7 kg</b> total weight</span>
+          <span class="chip"><b>≥ 2 h</b> battery life (full load)</span>
+          <span class="chip"><b>≥ 0.5 m/s</b> max speed</span>
+          <span class="chip"><b>±100 mm</b> localization accuracy</span>
+          <span class="chip"><b>≥ 10 mm</b> obstacle crossing</span>
+        </div>
+      </div>
+
+    <!-- ===== Learning Documents ===== -->
+    <div class="group" id="docs">
+      <h3 class="group-title">Learning Documents</h3>
+      <p class="group-intro">The platform ships with a three-volume hands-on manual that walks through the full stack — environment setup, the mobile platform, and arm and mobile-manipulation integration. Each package follows the same loop: principle explanation, code implementation and on-robot testing.</p>
+      <div class="doc-grid">
+
+        <article class="doccard">
+          <div class="carousel" data-carousel>
+            <div class="slides">
+              <img class="slide active" src="assets/img/manual_env.jpg"
+                   alt="Manual 0 cover: Environment Setup" />
+              <img class="slide" src="assets/img/manual_env_1.jpg"
+                   alt="Manual 0: Jetson hardware connection and SDK Manager setup" />
+              <img class="slide" src="assets/img/manual_env_2.jpg"
+                   alt="Manual 0: NVIDIA SDK Manager configuration" />
+              <img class="slide" src="assets/img/manual_env_3.jpg"
+                   alt="Manual 0: ROS 2 workspace terminal setup" />
+              <img class="slide" src="assets/img/manual_env_4.jpg"
+                   alt="Manual 0: ROS installation and remote desktop setup" />
+            </div>
+            <div class="dots">
+              <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="fbody">
+            <div class="title-row">
+              <h4>Vol. 0 · Environment Setup</h4>
+              <span class="tag">13 pages</span>
+            </div>
+            <p>Install and configure the development platform: Jetson Orin Nano JetPack / Ubuntu, SDK Manager, CUDA, cuDNN, TensorRT and the ROS 2 Jazzy workspace — the starting point for every later platform task.</p>
+          </div>
+        </article>
+
+        <article class="doccard">
+          <div class="carousel" data-carousel>
+            <div class="slides">
+              <img class="slide active" src="assets/img/manual_car.jpg"
+                   alt="Manual 1 cover: Mobile Platform" />
+              <img class="slide" src="assets/img/manual_car_1.jpg"
+                   alt="Manual 1: robot technical framework block diagram" />
+              <img class="slide" src="assets/img/manual_car_2.jpg"
+                   alt="Manual 1: keyboard control node Python code and package entry point" />
+              <img class="slide" src="assets/img/manual_car_3.jpg"
+                   alt="Manual 1: TF tree and SLAM map in RViz" />
+              <img class="slide" src="assets/img/manual_car_4.jpg"
+                   alt="Manual 1: Nav2 waypoint navigation in RViz" />
+            </div>
+            <div class="dots">
+              <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="fbody">
+            <div class="title-row">
+              <h4>Vol. 1 · Mobile Platform</h4>
+              <span class="tag">136 pages</span>
+            </div>
+            <p>The MatrosCar differential-drive platform end to end: chassis structure and sensor selection, URDF export from SolidWorks, embedded control board, STM32 low-level motion control, ROS 2 perception, SLAM mapping and Nav2 autonomous navigation.</p>
+          </div>
+        </article>
+
+        <article class="doccard">
+          <div class="carousel" data-carousel>
+            <div class="slides">
+              <img class="slide active" src="assets/img/manual_arm.jpg"
+                   alt="Manual 2 cover: Arm and Combined System" />
+              <img class="slide" src="assets/img/manual_arm_1.jpg"
+                   alt="Manual 2: decision-control logic flow diagram" />
+              <img class="slide" src="assets/img/manual_arm_2.jpg"
+                   alt="Manual 2: inverse kinematics in RViz and the real arm" />
+              <img class="slide" src="assets/img/manual_arm_3.jpg"
+                   alt="Manual 2: visual following and grasping scene on the desktop" />
+              <img class="slide" src="assets/img/manual_arm_4.jpg"
+                   alt="Manual 2: color-ball detection ROS 2 node code" />
+            </div>
+            <div class="dots">
+              <span class="dot active"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            </div>
+          </div>
+          <div class="fbody">
+            <div class="title-row">
+              <h4>Vol. 2 · Arm &amp; Combined System</h4>
+              <span class="tag">84 pages</span>
+            </div>
+            <p>The MatrosArm and the combined mobile-manipulation system: arm structure and motor selection, joint initialization, inverse-kinematics solving, camera calibration and color detection, visual grasping, following and track-and-grasp mobile manipulation.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- ===== Basic Capabilities ===== -->
+    <div class="group" id="capabilities">
+      <h3 class="group-title">Basic Capabilities</h3>
+      <p class="group-intro">From low-level motor control to mobile manipulation, the Basic edition covers the full “perception — decision — execution” pipeline. Demos with pending clips are marked to be recorded later.</p>
+
+      <h4 class="group-sub">MatrosCar — Mobile Platform</h4>
+      <div class="func-grid">
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/basic_motor.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>Low-Level Motion Control</h4>
+            <p>STM32F407VET6 with Matlab/Simulink model-driven development; PWM motor drive and cascaded PID speed loop, plus differential / mecanum kinematics for straight-line, turning and speed regulation.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/basic_keyboard.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>Keyboard Remote Control</h4>
+            <p>The <code>keyboard_control</code> node streams real-time motion commands for debugging and manual driving.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/basic_odom_imu.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>Odometry &amp; IMU Fusion</h4>
+            <p>Wheel-encoder odometry fused with IMU, filtered and converted into the robot pose through <code>odom2tf</code>.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/nav.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>SLAM Mapping &amp; Nav2 Navigation</h4>
+            <p>2D LiDAR plus <code>slam_toolbox</code> asynchronous indoor mapping; AMCL localization and A* planning with selectable controllers, supporting single-point, multi-waypoint and scripted routes.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/avoid.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>Perception &amp; Obstacle Avoidance</h4>
+            <p>LiDAR and camera feed real-time environment information for obstacle and target detection and reactive avoidance.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/basic_inspection.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>Autonomous Patrol Inspection</h4>
+            <p>Fixed-route lab patrol cruise with anomaly reporting along a predefined waypoint loop.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <h4 class="group-sub">MatrosArm — Desktop Manipulation</h4>
+      <div class="func-grid">
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/arm.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>Arm Communication &amp; Joint Control</h4>
+            <p><code>matrosarm_base</code> parses joint states and sends bus-servo motion commands to each joint for teleoperation.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/grasp.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>Visual Grasping</h4>
+            <p>After target detection, the arm follows approach–descend–grasp–lift–place to pick and place objects (<code>arm-catch</code>).</p>
+          </div>
+        </article>
+
+      </div>
+
+      <h4 class="group-sub">MatrosCar × MatrosArm — Coordinated Mobile Manipulation</h4>
+      <div class="func-grid">
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/follow.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>Visual Following</h4>
+            <p>Dual-loop PID drives the MatrosCar to track a moving target while the MatrosArm holds a stable pose (<code>car_arm_follow</code>).</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/trackgrasp.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>Track-and-Grasp Mobile Manipulation</h4>
+            <p>The MatrosCar tracks, aligns and approaches the target while the MatrosArm completes the grasp (<code>colorball_catch</code>).</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+    </section>
+
+    <!-- ===== Pro Research Edition ===== -->
+    <section id="pro">
+      <div class="section-head">
+        <span class="pill">Pro Research Edition</span>
+        <h2>MatrosRobot Pro</h2>
+        <p>The high-end research platform for mobile manipulation and embodied AI. Unlike the Basic edition, the Pro platform is organized around algorithm research cases rather than a basic operation manual; each project is an end-to-end perception–decision–execution study built on top of the hardware below.</p>
+      </div>
+
+      <!-- MatrosArm Pro: station cards -->
+      <div class="group" id="pro-arm">
+        <h3 class="group-title">MatrosArm Pro</h3>
+        <p class="group-intro">Single-arm and dual-arm desktop stations for manipulation research, teleoperation data collection and policy learning.</p>
+        <div class="grid">
+
+        <article class="card">
+          <div class="photos">
+            <img src="assets/img/pro_arm_1.jpg"
+                 alt="MatrosArm Pro single-arm station with parallel gripper" />
+            <img src="assets/img/pro_arm_2.jpg"
+                 alt="MatrosArm Pro single arm working on the tabletop" />
+          </div>
+          <div class="body">
+            <div class="title-row">
+              <h4>MatrosArm Pro · Single-Arm Station</h4>
+              <span class="tag">Manipulation</span>
+            </div>
+            <p class="tagline">Single 7-joint Pro arm station for single-arm grasping, IK and control experiments.</p>
+            <ul class="specs">
+              <li><span class="k">Arm</span><span class="v">1× 7-joint Pro arm (RS00 ×3 + RS05 ×4) with parallel gripper</span></li>
+              <li><span class="k">Vision</span><span class="v">1× Gemini 305 wrist depth camera and mount</span></li>
+              <li><span class="k">Compute</span><span class="v">Jetson Orin NX, CAN bus, 7-inch HDMI touchscreen</span></li>
+              <li><span class="k">Workspace</span><span class="v">600 × 600 mm aluminum tabletop</span></li>
+            </ul>
+            <div class="note">Entry arm station that scales up to the dual-arm station for embodied-AI research.</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photos">
+            <img src="assets/img/pro_dual_1.jpg"
+                 alt="Pro dual-arm desktop system in the robotics lab" />
+            <img src="assets/img/pro_dual_2.jpg"
+                 alt="Pro dual-arm system drawing collaborative artwork" />
+          </div>
+          <div class="body">
+            <div class="title-row">
+              <h4>MatrosArm Pro · Dual-Arm Station</h4>
+              <span class="tag">Embodied AI</span>
+            </div>
+            <p class="tagline">Dual-arm research station for teleoperation data collection and manipulation-policy learning.</p>
+            <ul class="specs">
+              <li><span class="k">Arms</span><span class="v">2× 7-joint Pro arms (RS00 ×3 + RS05 ×4 each) with parallel grippers</span></li>
+              <li><span class="k">Vision</span><span class="v">2× Gemini 305 wrist cameras + 1× Gemini 335L global binocular camera</span></li>
+              <li><span class="k">Compute</span><span class="v">Jetson Orin NX, CAN bus, 7-inch HDMI touchscreen</span></li>
+              <li><span class="k">Workspace</span><span class="v">600 × 600 mm aluminum tabletop</span></li>
+            </ul>
+            <div class="note">Built for imitation learning, reinforcement learning and VLA policy research.</div>
+          </div>
+        </article>
+
+      </div>
+
+      </div>
+      </div>
+
+      <!-- MatrosArm Pro research projects -->
+      <div class="group" id="pro-arm-research">
+        <h3 class="group-title">Manipulation Research</h3>
+        <p class="group-intro">Arm-side research projects spanning kinematics, force control, imitation learning, reinforcement learning and VLA policies.</p>
+
+        <article class="overview">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/pro_method_compare.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>Pick-and-Place Pipeline Overview</h4>
+            <p>A simple pick-and-place experiment walks through the full perception — decision — execution pipeline, with a four-method comparison of the manipulation approaches shown side by side.</p>
+          </div>
+        </article>
+
+        <div class="func-grid">
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/pro_ik.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>Inverse Kinematics Solving</h4>
+            <p>Inverse kinematics is solved with the Levenberg–Marquardt (LM) damped least-squares (DLS) method, which keeps the solution stable near singularities; a joint-torque feedforward term compensates part of the arm's self-weight gravity.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/pro_gravity.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>Gravity Compensation</h4>
+            <p>Static gravity compensation holds the arm against self-weight for zero-g dragging and hand teaching.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/pro_impedance.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>Impedance Control</h4>
+            <p>Cartesian impedance control for compliant physical interaction and force-guided contact motion.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/pro_teleop.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>Data Collection Teleoperation</h4>
+            <p>Dual-arm teleoperation demonstration collection: the operator drives the real arm through pick-and-place episodes to build the imitation-learning dataset.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/pro_tfik.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <div class="title-row"><h4>Visual TF-IK Grasping</h4><span class="tag">Rolling</span></div>
+            <p>Orbbec color detection combined with force-input IK (TF-IK) for single-color and multi-color object sorting.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/pro_mujoco_rl.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <div class="title-row"><h4>MuJoCo Position-Output RL</h4><span class="tag">Rolling</span></div>
+            <p>Non-end-to-end reinforcement training in MuJoCo: the policy outputs target positions, which are solved to joint commands by IK; this reduces the required episodes and steps before real-arm transfer.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/pro_ppo.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <div class="title-row"><h4>PPO Reinforcement Learning</h4><span class="tag">Rolling</span></div>
+            <p>PPO-trained color-ball sorting developed in MuJoCo and transferred to the real arm.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/pro_act.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <div class="title-row"><h4>ACT Imitation Learning</h4><span class="tag">Rolling</span></div>
+            <p>Dual-arm teleoperation demonstration collection and ACT policy training along the LeRobot pipeline.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/pro_vla.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <div class="title-row"><h4>Vision-Language-Action (VLA)</h4><span class="tag">Rolling</span></div>
+            <p>VLA demonstration data collection and policy conversion / training for language-conditioned manipulation.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/pro_rua.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <div class="title-row"><h4>RUA Manipulation Benchmark</h4><span class="tag">Rolling</span></div>
+            <p>Real dual-arm pick-and-place rollout driven by the ChatGPT 6.3sol policy; the four-method comparison is shown in the overview above.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/pro_ai_draw.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>AI Drawing</h4>
+            <p>The ChatGPT 6.2sol policy takes full control of the arm to draw a Christmas tree.</p>
+          </div>
+        </article>
+
+      </div>
+
+      </div>
+      </div>
+
+      <!-- MatrosCar Pro: chassis cards -->
+      <div class="group" id="pro-car">
+        <h3 class="group-title">MatrosCar Pro</h3>
+        <p class="group-intro">Omnidirectional servo-wheel and four-wheel differential platforms for indoor research navigation and mobile manipulation.</p>
+        <div class="grid">
+
+        <article class="card">
+          <div class="photos">
+            <img src="assets/img/pro_steer_1.jpg"
+                 alt="MatrosCar Pro servo-wheel platform with depth camera and LiDAR" />
+            <img src="assets/img/pro_steer_2.jpg"
+                 alt="MatrosCar Pro servo-wheel platform carrying the Pro arm" />
+          </div>
+          <div class="body">
+            <div class="title-row">
+              <h4>MatrosCar Pro · Servo-Wheel</h4>
+              <span class="tag">Omnidirectional</span>
+            </div>
+            <p class="tagline">Four-wheel independent-steering servo platform for high-accuracy omnidirectional motion.</p>
+            <ul class="specs">
+              <li><span class="k">Drive</span><span class="v">4× servo hub motors + 4× RS05 independent steering joint motors (8 motors total)</span></li>
+              <li><span class="k">Sensing</span><span class="v">Unitree L2 4D LiDAR + Orbbec depth camera (DWB2 / Gemini ew / Gemini 305) + 9-axis IMU</span></li>
+              <li><span class="k">Compute</span><span class="v">NVIDIA Jetson Orin NX Super 8G</span></li>
+              <li><span class="k">Payload</span><span class="v">Swappable Pro 7-DOF arm or depth camera module</span></li>
+              <li><span class="k">I/O</span><span class="v">USB, HDMI, CAN and power interfaces</span></li>
+            </ul>
+            <div class="note">The four independent steering motors are the same RS05 units used in the Pro arm joints.</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="photos">
+            <img src="assets/img/pro_diff_1.jpg"
+                 alt="MatrosCar Pro differential platform with depth camera and LiDAR" />
+            <img src="assets/img/pro_diff_2.jpg"
+                 alt="MatrosCar Pro differential platform carrying the Pro arm" />
+          </div>
+          <div class="body">
+            <div class="title-row">
+              <h4>MatrosCar Pro · Differential</h4>
+              <span class="tag">Robust &amp; General</span>
+            </div>
+            <p class="tagline">Four-wheel differential platform for general indoor research navigation and mobile manipulation.</p>
+            <ul class="specs">
+              <li><span class="k">Drive</span><span class="v">4× DDSM115 servo hub motors, differential drive</span></li>
+              <li><span class="k">Sensing</span><span class="v">Unitree L2 4D LiDAR + Orbbec depth camera (DWB2 / Gemini ew / Gemini 305) + 9-axis IMU</span></li>
+              <li><span class="k">Compute</span><span class="v">NVIDIA Jetson Orin NX Super 8G</span></li>
+              <li><span class="k">Payload</span><span class="v">Swappable Pro 7-DOF arm or depth camera module</span></li>
+              <li><span class="k">I/O</span><span class="v">USB, HDMI, CAN and power interfaces</span></li>
+            </ul>
+            <div class="note">Matched sensing and compute stack with the servo-wheel variant for code reuse across projects.</div>
+          </div>
+        </article>
+
+      </div>
+
+      </div>
+      </div>
+
+      <!-- MatrosCar Pro research projects -->
+      <div class="group" id="pro-car-research">
+        <h3 class="group-title">Mobile Research</h3>
+        <p class="group-intro">Vehicle-side navigation and mapping projects: LiDAR-inertial mapping and Nav2 controller benchmarking.</p>
+        <div class="func-grid">
+
+        <article class="fcard">
+          <div class="media">
+            <img src="assets/img/pro_pointlio.png"
+                 alt="Point-LIO LiDAR-inertial mapping result in RViz" />
+          </div>
+          <div class="fbody">
+            <h4>Point-LIO Mapping</h4>
+            <p>Tightly-coupled LiDAR-inertial odometry and mapping; accumulated PCD exported to a PGM grid map and visualized in RViz.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media">
+            <video autoplay muted loop playsinline preload="metadata">
+              <source src="assets/video/pro_omni.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="fbody">
+            <h4>Omnidirectional Kinematics</h4>
+            <p>Kinematics derivation and motion demonstration for the servo-wheel omnidirectional chassis: forward and inverse kinematics of independent steering drive.</p>
+          </div>
+        </article>
+
+        <article class="fcard">
+          <div class="media pending"><span>Demo clip to be provided</span></div>
+          <div class="fbody">
+            <div class="title-row"><h4>Nav2 Controller Comparison</h4><span class="tag">Rolling</span></div>
+            <p>DWB, MPPI and Pure Pursuit controllers benchmarked under Nav2 on the same indoor maps.</p>
+          </div>
+        </article>
+
+      </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">MatrosRobot · North China University of Technology — Mobile Manipulation Research & Teaching Platform</div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('[data-carousel]').forEach(function (car) {
+      var slides = Array.prototype.slice.call(car.querySelectorAll('.slide'));
+      var dots = Array.prototype.slice.call(car.querySelectorAll('.dot'));
+      var i = 0;
+      setInterval(function () {
+        i = (i + 1) % slides.length;
+        slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+        dots.forEach(function (d, k) { d.classList.toggle('active', k === i); });
+      }, 2800);
+    });
+  </script>
+
+</body>
+</html>
