@@ -1,0 +1,6 @@
+# Linguist: 强制把 ROS 2 工作空间源码计入语言统计
+2.matroscar_basic_ws_ros2/**/*.py    linguist-language=Python
+2.matroscar_basic_ws_ros2/**/*.cpp   linguist-language=C++
+2.matroscar_basic_ws_ros2/**/*.h     linguist-language=C++
+2.matroscar_basic_ws_ros2/**/*.yaml  linguist-language=YAML
+2.matroscar_basic_ws_ros2/**/*.urdf linguist-language=XML
